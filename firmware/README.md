@@ -1,11 +1,9 @@
-# Firmware
+# 임베디드 펌웨어
 
-실제 설치·검증 경로에서 선별한 최소 프로젝트는 [stm32/LKM_BNO086_Bringup](stm32/LKM_BNO086_Bringup/)입니다. 기존 C/H 로직과 생산 출력 잠금을 유지했습니다. `MW_target_hardware_resources.h`의 사용되지 않는 로컬 CubeMX 경로 macro만 공개용 이름으로 바꿨습니다.
+| 살펴볼 내용 | 자료 |
+| --- | --- |
+| 기체에서 센서와 조종 입력을 읽고 PWM·무선 프레임을 만드는 과정 | [탑재 모듈과 비행 계측의 대응](flight-firmware/README.md) |
+| STM32에서 센서 데이터를 파싱하고 100 Hz 제어 입력을 준비하는 코드 | [STM32CubeIDE 프로젝트](stm32/LKM_BNO086_Bringup/) · [센서·진단 드라이버](drivers/README.md) |
+| Roll·Pitch 모델의 생성 C와 가상 모터 출력 | [모델과 코드 재생성](generated/README.md) · [연동 구조](../docs/firmware-architecture.md) |
 
-- [구조와 구현 범위](../docs/firmware-architecture.md)
-- [빌드·재현](../docs/reproduction.md)
-- [의존성과 출처](../docs/source-and-license.md)
-- [생성 코드 대응](generated/README.md)
-- [사용자 드라이버 안내](drivers/README.md)
-
-HAL/CMSIS는 FW_F4 V1.28.3 설치본을 별도 공급합니다. `.ioc`를 이용한 재생성은 **작업 사본에서만** 수행하고 생성된 Core를 검토 없이 덮어쓰지 않습니다. 현재 저장소는 실행 가능한 전체 비행제어 제품이 아니며 실제 MCU/센서/ESC 검증은 아직 없습니다.
+센서 진단 프로젝트는 STM32Cube FW_F4 V1.28.3의 HAL/CMSIS를 사용합니다. 전체 ARM 빌드에는 외부 드라이버와 별도 F405 생성 C/H가 필요합니다. [빌드 방법](../docs/reproduction.md) · [참고 소스와 라이선스](../docs/source-and-license.md)

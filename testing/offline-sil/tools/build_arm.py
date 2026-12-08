@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile public firmware + external STM32CubeF4 Drivers. NEVER flash hardware.
+"""Compile a local STM32 project with F405 generated code and STM32CubeF4 Drivers.
 
 Flags and HAL translation-unit set mirror the inspected CubeIDE Debug build.
 This helper is a portable build reproduction, not the old ELF audit implementation.
@@ -12,10 +12,21 @@ def main():
  p.add_argument('--gcc',type=Path,required=True)
  p.add_argument('--drivers',type=Path,required=True,help='STM32Cube FW_F4 V1.28.3 Drivers directory')
  p.add_argument('--out',type=Path,required=True)
- a=p.parse_args();out=a.out.resolve();proj=ROOT/'firmware/stm32/LKM_BNO086_Bringup'
+ p.add_argument('--project', type=Path, default=ROOT/'firmware/stm32/LKM_BNO086_Bringup',
+                help='STM32 project root containing the F405 generated sources and headers')
+ a=p.parse_args()
+ out=a.out.resolve()
+ proj=a.project.resolve()
+ if out == proj or proj in out.parents:raise SystemExit('Output must be outside the input project')
  if ROOT/'.local' not in out.parents:raise SystemExit('Output must be a fresh directory under repository .local')
  if out.exists():raise SystemExit('Refusing to overwrite build directory')
- out.mkdir(parents=True);log=[]
+ manifest = ROOT/'firmware/generated/f405-files.json'
+ f405 = json.loads(manifest.read_text(encoding='utf-8'))
+ missing = [path for path in f405['sources'] + f405['headers'] if not (proj/path).is_file()]
+ if missing:
+  raise SystemExit('Missing F405 build inputs: ' + ', '.join(missing) +
+                   '\nUse --project with a complete local STM32 project. See docs/reproduction.md.')
+ log=[]
  def run(cmd):
   r=subprocess.run([str(x) for x in cmd],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=False)
   text=r.stdout.decode('utf-8',errors='replace');log.append(text)
@@ -30,6 +41,7 @@ def main():
  hal=['','_cortex','_dma','_dma_ex','_exti','_flash','_flash_ex','_flash_ramfunc','_gpio','_pwr','_pwr_ex','_rcc','_rcc_ex','_spi','_uart']
  sources=sorted((proj/'Core/Src').glob('*.c'))+[a.drivers/'STM32F4xx_HAL_Driver/Src'/('stm32f4xx_hal'+s+'.c') for s in hal]
  compiler=run([a.gcc,'--version']).splitlines()[0];objects=[]
+ out.mkdir(parents=True)
  try:
   for src in sources:
    obj=out/(src.stem+'.o');run([a.gcc,*flags,'-c',src,'-o',obj]);objects.append(obj)

@@ -1,0 +1,335 @@
+{
+  "date": "2026-12-08",
+  "board": "LKM_FC_V1",
+  "firmware_family_for_physical_tests": "MHFC-derived; board and firmware family confirmed by project author",
+  "hash": "SHA-256",
+  "artifacts": [
+    {
+      "file": "media/pcb/front.jpg",
+      "source": "앞면.jpg",
+      "source_sha256": "e6c3b5e59348011fcac989b6d37b9bb3ff32cceab6356325be29f5156261929d",
+      "public_sha256": "6a587be5b263fe69ad8d1d7ba730eec9af60dd32a49013f8f1dbafb010030b88",
+      "processing": "display orientation applied; pixels exported without source metadata"
+    },
+    {
+      "file": "media/pcb/back.jpg",
+      "source": "뒷면.jpg",
+      "source_sha256": "d8405e9a02f34b9d605acb852ceb64c0dc338cb7a29268bcbfdb062dfa2ff2d0",
+      "public_sha256": "2e663f4bd9a11a8e81c6c3e28890cd38d6583922c477a7cb9b45474d3232f781",
+      "processing": "display orientation applied; pixels exported without source metadata"
+    },
+    {
+      "file": "media/pcb/before-headers.jpg",
+      "source": "핀헤더납땜전.jpg",
+      "source_sha256": "c29bc21cd72daab85bd45ed758027b72d66afd8bf3312aedf2c5c29d317d50cb",
+      "public_sha256": "c705123f3b7b38539c5471a3f25102e4ec9c06ce7ba21b36e776b94bc90fd865",
+      "processing": "display orientation applied; pixels exported without source metadata"
+    },
+    {
+      "file": "media/pcb/x-ray.png",
+      "source": "x-ray.png",
+      "source_sha256": "a5ae2f3defc831201dd76755cd6b00c1356741b5c42be70dfb7c589e68b4f6fc",
+      "public_sha256": "ad19e7de666d32039cf91acf585d851f24fd5828f6f8c69d1a92f521476ff974",
+      "processing": "display orientation applied; pixels exported without source metadata"
+    },
+    {
+      "file": "media/aircraft/gps-installed.jpg",
+      "source": "GPS장착.jpg",
+      "source_sha256": "1f6d8bd7cd411017b9233f9e18b31bab4d6233da7acb81fd070e219dfdf7def1",
+      "public_sha256": "1fef97c543371575d39b05f64088f111785d928395cb0531ac197f2fbc4389c5",
+      "processing": "display orientation applied; pixels exported without source metadata"
+    },
+    {
+      "file": "media/aircraft/r6-airborne.jpg",
+      "source": "고도제어(기체떠있는사진).jpg",
+      "source_sha256": "3a7b2ff7d8cad0662ce155f94c22016d4031c1c5c7957a15e7417ac9927d44c8",
+      "public_sha256": "317c45b730eaa894aae3fa16c887fe76f2255ca2a1eac610a513317d92750824",
+      "processing": "display orientation applied; pixels exported without source metadata; crop (437, 160, 970, 422)"
+    },
+    {
+      "file": "testing/bench-tests/r6-dashboard.png",
+      "source": "고도제어(Serial_Studio).png",
+      "source_sha256": "c872b2675b33203baf8c05a3d7e21eaa5f38da4445cb49157ec0f34f5c886ae1",
+      "public_sha256": "73c907ae082ffbe641e55da9471232abdd2ac3cac9477f04d44ef8d4b0673a35",
+      "processing": "display orientation applied; pixels exported without source metadata; crop (4, 137, 2552, 1347)"
+    },
+    {
+      "file": "control/simulations/roll-pitch-model.png",
+      "source": "Roll_Pitch_Double_PID.png",
+      "source_sha256": "e3950621555c64dade71a053f079586e8dc5ef6746b45b142d2b664281a07d0c",
+      "public_sha256": "2fbf186cce59c92aef478edbe7a944bf155a38a2d574552ab76ff41102ff4ad5",
+      "processing": "display orientation applied; pixels exported without source metadata"
+    },
+    {
+      "file": "media/videos/r3-indoor.mp4",
+      "source": "실내 비행.mp4",
+      "source_sha256": "ae6de222bcaebc9315692755935438671d54c7a5f7eacfb8eec8bf60fdd1a63b",
+      "public_sha256": "ca7f905bee71f462aa259f0cfa8d677bae4012a8cab8a6c3adc0c1335439d4cc",
+      "processing": "source 3–25 s; aircraft and numeric dashboard only; H.264, no audio, subtitles, chapters or source metadata"
+    },
+    {
+      "file": "media/videos/r3-attitude.mp4",
+      "source": "PID 자세 제어 및 무게 보정.mp4",
+      "source_sha256": "9df376d1ebdb2a939e1fb29d4f9c81f5c3a7c9732d0e292bbaab4afe1ec0f7ca",
+      "public_sha256": "ac6828f462a18a8ad861a8d46993c6c789408b3bc4d4577f413fb4c4ee96f124",
+      "processing": "source 1–17 s; hand tilt and response; device panels cropped; H.264, no audio, subtitles, chapters or source metadata"
+    },
+    {
+      "file": "media/videos/gps-reception.mp4",
+      "source": "GPS수신확인.mp4",
+      "source_sha256": "5bf833337279d2fa7425df2ddc85acb17b908c72ddaf5d9d2656398b474d4792",
+      "public_sha256": "7adba826b28eb07c680254e74aae7414907faa06f0b3d555e802c546f0c10060",
+      "processing": "synchronous crops of airframe and bridge/status; map, coordinate fields, device paths omitted; H.264, no audio, subtitles, chapters or source metadata"
+    },
+    {
+      "file": "media/videos/r16-flight.mp4",
+      "source": "비행테스트.mp4",
+      "source_sha256": "a4ebdf4813dcc824f1529911f827a1443ec0297f31393a1d35115b98d7b612c7",
+      "public_sha256": "bdc52e37a21c4fd66a0ecf89b1f30db76e71e2fd3399389a0b6959fabbb628a7",
+      "processing": "camera excerpts 0–2.75, 12.5–17.5, 26.8–32.8 and 55.75–56.75 s, in order at original speed; reframed; H.264, no audio, subtitles, chapters or source metadata"
+    },
+    {
+      "file": "media/videos/r16-telemetry.mp4",
+      "source": "비행테스트(Serial_Studio).mp4",
+      "source_sha256": "4e19a615d3b13491aa0fc63af320e58e04762cabc3e4820345556558b135c0c3",
+      "public_sha256": "8ef6b1e7b2916e1e511d732b17e8d778df0e4db9426fa1782e92d91dbeef4016",
+      "processing": "full screen-recording duration; only attitude plot and motor CCR widgets; H.264, no audio, subtitles, chapters or source metadata"
+    },
+    {
+      "file": "media/videos/r16-flight.jpg",
+      "source": "r16-flight.mp4",
+      "source_sha256": "bdc52e37a21c4fd66a0ecf89b1f30db76e71e2fd3399389a0b6959fabbb628a7",
+      "public_sha256": "04179019f535791f5eb97fe46a5c7d85ef9e128c03b21bc83a929fb16a09290e",
+      "processing": "frame from reviewed public excerpt at 5 s"
+    },
+    {
+      "file": "media/videos/r16-telemetry.jpg",
+      "source": "r16-telemetry.mp4",
+      "source_sha256": "8ef6b1e7b2916e1e511d732b17e8d778df0e4db9426fa1782e92d91dbeef4016",
+      "public_sha256": "7df5908a1871d1b88041c9393aada7f49a23e6a063cce29006cecb0c1920a7ea",
+      "processing": "frame from reviewed public excerpt at 18 s"
+    },
+    {
+      "file": "testing/sensor-data/r6-manual.csv",
+      "source": "2026-11-15_17-30-53.csv",
+      "source_sha256": "c612452097a1caec83edf0199a603737ddd63c7d38976d01017ca6d3c6d8e2b1",
+      "public_sha256": "dbe8def75fe4a4592a22c2d912c84a6f7a16e5be148973b8ee794eaf80691033",
+      "processing": "numeric column selection only; original row order, time, missing values and numeric strings retained",
+      "columns": [
+        {
+          "name": "elapsed_s",
+          "source_column": 1,
+          "source_field": "Elapsed (s)"
+        },
+        {
+          "name": "roll_deg",
+          "source_column": 2,
+          "source_field": "자세 · 숫자/롤"
+        },
+        {
+          "name": "pitch_deg",
+          "source_column": 3,
+          "source_field": "자세 · 숫자/피치"
+        },
+        {
+          "name": "m1_ccr",
+          "source_column": 8,
+          "source_field": "모터 명령 · CCR ticks/M1 · 앞 왼쪽 (검정)"
+        },
+        {
+          "name": "m2_ccr",
+          "source_column": 9,
+          "source_field": "모터 명령 · CCR ticks/M2 · 뒤 왼쪽 (빨강)"
+        },
+        {
+          "name": "m3_ccr",
+          "source_column": 10,
+          "source_field": "모터 명령 · CCR ticks/M3 · 뒤 오른쪽 (빨강)"
+        },
+        {
+          "name": "m4_ccr",
+          "source_column": 11,
+          "source_field": "모터 명령 · CCR ticks/M4 · 앞 오른쪽 (검정)"
+        },
+        {
+          "name": "relative_alt_m",
+          "source_column": 13,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/현재 상대 고도"
+        },
+        {
+          "name": "target_alt_m",
+          "source_column": 14,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/목표 고도"
+        },
+        {
+          "name": "vertical_speed_mps",
+          "source_column": 15,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/상승 속도 (+상승)"
+        },
+        {
+          "name": "alt_mode",
+          "source_column": 16,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/모드 (0=수동 / 1=유지 / 2=수동 복귀)"
+        },
+        {
+          "name": "alt_available",
+          "source_column": 18,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/기압 고도 사용 가능 (1=가능 / 정확도 보장 아님)"
+        },
+        {
+          "name": "swc_us",
+          "source_column": 20,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/SWC (1000=수동 / 1500·2000=유지)"
+        },
+        {
+          "name": "throttle_us",
+          "source_column": 21,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/제어 후 스로틀"
+        },
+        {
+          "name": "alt_age_ms",
+          "source_column": 23,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/유효 고도 수신 경과 (2550=없음/초과)"
+        },
+        {
+          "name": "dashboard_revision",
+          "source_column": 25,
+          "source_field": "고도 유지 · 숫자와 상태 (R6)/펌웨어 진단 버전 (6=R6)"
+        },
+        {
+          "name": "pressure_hpa",
+          "source_column": 29,
+          "source_field": "기압 기준 · 진단 (R6)/측정 기압"
+        },
+        {
+          "name": "sensor_temp_c",
+          "source_column": 30,
+          "source_field": "기압 기준 · 진단 (R6)/센서 내부 온도"
+        },
+        {
+          "name": "baro_diag_valid",
+          "source_column": 40,
+          "source_field": "기압 기준 · 진단 (R6)/진단 유효 (1=최근·검증 통과 / 0=결측)"
+        }
+      ]
+    },
+    {
+      "file": "testing/sensor-data/r16-manual.csv",
+      "source": "2026-11-22_17-26-55.csv",
+      "source_sha256": "3ea870bb106df58ba8b5c5e0b9a765e4edf36c82603126a5a94ab8be13698ea5",
+      "public_sha256": "d737aa078e4c0d949395c57cf45c4bafa0afb1679300c0dae4dbc974666be6a3",
+      "processing": "numeric column selection only; original row order, time, missing values and numeric strings retained",
+      "columns": [
+        {
+          "name": "elapsed_s",
+          "source_column": 1,
+          "source_field": "Elapsed (s)"
+        },
+        {
+          "name": "roll_deg",
+          "source_column": 2,
+          "source_field": "자세 · 숫자/롤"
+        },
+        {
+          "name": "pitch_deg",
+          "source_column": 3,
+          "source_field": "자세 · 숫자/피치"
+        },
+        {
+          "name": "m1_ccr",
+          "source_column": 8,
+          "source_field": "모터 명령 · CCR ticks/M1 · 앞 왼쪽 (검정)"
+        },
+        {
+          "name": "m2_ccr",
+          "source_column": 9,
+          "source_field": "모터 명령 · CCR ticks/M2 · 뒤 왼쪽 (빨강)"
+        },
+        {
+          "name": "m3_ccr",
+          "source_column": 10,
+          "source_field": "모터 명령 · CCR ticks/M3 · 뒤 오른쪽 (빨강)"
+        },
+        {
+          "name": "m4_ccr",
+          "source_column": 11,
+          "source_field": "모터 명령 · CCR ticks/M4 · 앞 오른쪽 (검정)"
+        },
+        {
+          "name": "mag_status",
+          "source_column": 113,
+          "source_field": "BNO080 자기장 · 방위 비교/자기장 보고 상태 (0=대기 · 1=수신 · 2=오래됨 · 3=요청 전송 실패)"
+        },
+        {
+          "name": "mag_x_uT",
+          "source_column": 114,
+          "source_field": "BNO080 자기장 · 방위 비교/자기장 X"
+        },
+        {
+          "name": "mag_y_uT",
+          "source_column": 115,
+          "source_field": "BNO080 자기장 · 방위 비교/자기장 Y"
+        },
+        {
+          "name": "mag_z_uT",
+          "source_column": 116,
+          "source_field": "BNO080 자기장 · 방위 비교/자기장 Z"
+        },
+        {
+          "name": "mag_sequence",
+          "source_column": 125,
+          "source_field": "BNO080 자기장 · 방위 비교/센서 자기장 보고 순번 (8비트)"
+        },
+        {
+          "name": "armed",
+          "source_column": 132,
+          "source_field": "실제 기체 · 비행 상태/아밍 (1=ON)"
+        },
+        {
+          "name": "alt_mode",
+          "source_column": 134,
+          "source_field": "실제 기체 · 비행 상태/고도 모드 (0 수동 · 1 유지 · 2 수동 복귀)"
+        },
+        {
+          "name": "pos_hold_state",
+          "source_column": 135,
+          "source_field": "실제 기체 · 비행 상태/GPS 위치 유지 상태 (8 작동 · 9 재선택)"
+        },
+        {
+          "name": "relative_alt_m",
+          "source_column": 136,
+          "source_field": "실제 기체 · 비행 상태/상대 고도"
+        },
+        {
+          "name": "gps_3d_valid",
+          "source_column": 137,
+          "source_field": "실제 기체 · 비행 상태/GPS 3D 위치 유효"
+        },
+        {
+          "name": "satellites",
+          "source_column": 138,
+          "source_field": "실제 기체 · 비행 상태/측위 위성"
+        },
+        {
+          "name": "diag_version",
+          "source_column": 142,
+          "source_field": "모의 임무 · 진행 상태/진단 버전"
+        }
+      ]
+    },
+    {
+      "file": "testing/plots/measured/r6-altitude.png",
+      "source": "testing/sensor-data/r6-manual.csv",
+      "source_sha256": "dbe8def75fe4a4592a22c2d912c84a6f7a16e5be148973b8ee794eaf80691033",
+      "public_sha256": "78c22b67c8ad7ae44ddf6c0762b830358e349429d5bb001efe639fcc13d39d74",
+      "processing": "plot_measured.py; measurements and elapsed time from selected CSV fields"
+    },
+    {
+      "file": "testing/plots/measured/r16-attitude-commands.png",
+      "source": "testing/sensor-data/r16-manual.csv",
+      "source_sha256": "d737aa078e4c0d949395c57cf45c4bafa0afb1679300c0dae4dbc974666be6a3",
+      "public_sha256": "f0090116159b59ebae5d725988fa44fdf3a60d24b667e66afe3a4809caeb1da6",
+      "processing": "plot_measured.py; measurements and elapsed time from selected CSV fields"
+    }
+  ]
+}

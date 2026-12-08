@@ -1,0 +1,26 @@
+{
+  "sources": [
+    "Core/Src/LKM_AW_Core_F405.c",
+    "Core/Src/LKM_AW_Ctrl_F405.c",
+    "Core/Src/LKM_AW_Mixer_F405.c",
+    "Core/Src/const_params.c",
+    "Core/Src/rt_nonfinite.c"
+  ],
+  "headers": [
+    "Core/Inc/LKM_AW_Core_F405.h",
+    "Core/Inc/LKM_AW_Core_F405_private.h",
+    "Core/Inc/LKM_AW_Core_F405_types.h",
+    "Core/Inc/LKM_AW_Ctrl_F405.h",
+    "Core/Inc/LKM_AW_Ctrl_F405_private.h",
+    "Core/Inc/LKM_AW_Ctrl_F405_types.h",
+    "Core/Inc/LKM_AW_Mixer_F405.h",
+    "Core/Inc/LKM_AW_Mixer_F405_private.h",
+    "Core/Inc/LKM_AW_Mixer_F405_types.h",
+    "Core/Inc/complex_types.h",
+    "Core/Inc/rt_nonfinite.h",
+    "Core/Inc/MW_target_hardware_resources.h"
+  ],
+  "other_outputs": [
+    "Core/Inc/rtwtypes.h"
+  ]
+}

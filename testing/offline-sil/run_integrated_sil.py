@@ -147,12 +147,14 @@ def check_csv(path:Path)->dict:
     return summary
 
 
-def build_and_run(compiler:Path,project:Path,out_dir:Path,plots:bool=True)->int:
-    missing=[name for name in FILES if not (project/'Core'/'Src'/name).is_file()]
-    missing+= [name for name in HEADERS if not (project/'Core'/'Inc'/name).is_file()]
+def build_and_run(compiler:Path|None,project:Path,out_dir:Path,plots:bool=True)->int:
+    manifest = ROOT.parents[1] / 'firmware/generated/f405-files.json'
+    f405 = json.loads(manifest.read_text(encoding='utf-8'))
+    inputs = [f'Core/Src/{name}' for name in FILES] + [f'Core/Inc/{name}' for name in HEADERS]
+    missing = [path for path in dict.fromkeys(inputs + f405['headers']) if not (project/path).is_file()]
     if missing:
-        print('PRECHECK_FAIL: missing installed project dependencies:',', '.join(missing))
-        print('Place this package NEXT TO cubemx and finish previous 1-5 installs first.')
+        print('PRECHECK_FAIL: missing project inputs:', ', '.join(missing))
+        print('Use --project with a complete local STM32 project. See docs/reproduction.md.')
         return 2
     cp=project/'.cproject'
     if cp.is_file():
@@ -170,6 +172,16 @@ def build_and_run(compiler:Path,project:Path,out_dir:Path,plots:bool=True)->int:
         for x in changed:print('  SOURCE_CHANGED:',x)
         print('No compilation, project modification or graphs attempted.')
         return 2
+    compiler = compiler or compiler_search()
+    if not compiler:
+        print('HOST_COMPILER_NOT_FOUND: install GCC/Clang or MATLAB MinGW-w64 GCC')
+        return 2
+    rc, version = invoke([compiler, '--version'], 10)
+    if rc:
+        print('HOST_COMPILER_ERROR:', version)
+        return 2
+    print('Compiler:', compiler)
+    print('Version:', version.splitlines()[0] if version else '?')
     included=project/'Core'/'Inc'
     sources=[project/'Core'/'Src'/n for n in FILES]
     common=['-std=c11','-O0','-Wall','-Wextra','-I',included]
@@ -280,9 +292,6 @@ def main()->int:
     p.add_argument('--out',type=Path,help='Output directory; no CubeMX writes')
     p.add_argument('--no-plots',action='store_true')
     args=p.parse_args()
-    compiler=args.compiler or compiler_search()
-    if not compiler:
-        print('HOST_COMPILER_NOT_FOUND: install GCC/Clang or MATLAB MinGW-w64 GCC');return 2
     proj=args.project.resolve()
     out=args.out.resolve() if args.out else (ROOT.parents[1]/'.local'/'sil-runs'/
                datetime.now().strftime('sil_v1_%Y%m%d_%H%M%S'))
@@ -294,11 +303,7 @@ def main()->int:
         return 2
     print('=== LKM_FC_V1 INTEGRATED SIL + GITHUB VISUALIZATION ===')
     print('CubeMX:',proj)
-    print('Compiler:',compiler)
-    rc,ver=invoke([compiler,'--version'],10)
-    if rc:print('HOST_COMPILER_ERROR:',ver);return 2
-    print('Version:',ver.splitlines()[0] if ver else '?')
-    return build_and_run(compiler,proj,out,not args.no_plots)
+    return build_and_run(args.compiler,proj,out,not args.no_plots)
 
 if __name__=='__main__':
     sys.exit(main())

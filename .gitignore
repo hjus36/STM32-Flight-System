@@ -91,14 +91,42 @@ codegen/
 *.asv
 *.mex*
 
-# Large raw videos: publish a reviewed link or a deliberately selected artifact later
+# Exclude raw video. Only the five reviewed, location-redacted excerpts are public.
 *.mp4
 *.mov
 *.avi
 *.mkv
+!/media/videos/gps-reception.mp4
+!/media/videos/r16-flight.mp4
+!/media/videos/r16-telemetry.mp4
+!/media/videos/r3-attitude.mp4
+!/media/videos/r3-indoor.mp4
 
-# Intentionally KEEP public PDF/PNG/GIF, MATLAB .m, Simulink .slx,
-# future measured CSV logs and selected generated C source.
+# Private capture sources, presentations, and local review reports
+*.pptx
+*.ssproj
+portfolio_media_review_*/
+
+# Public models, MATLAB scripts, media, evidence and handwritten C remain eligible.
+# F405 source package held from distribution. Exact paths match firmware/generated/f405-files.json.
+/firmware/stm32/LKM_BNO086_Bringup/Core/Src/LKM_AW_Core_F405.c
+/firmware/stm32/LKM_BNO086_Bringup/Core/Src/LKM_AW_Ctrl_F405.c
+/firmware/stm32/LKM_BNO086_Bringup/Core/Src/LKM_AW_Mixer_F405.c
+/firmware/stm32/LKM_BNO086_Bringup/Core/Src/const_params.c
+/firmware/stm32/LKM_BNO086_Bringup/Core/Src/rt_nonfinite.c
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Core_F405.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Core_F405_private.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Core_F405_types.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Ctrl_F405.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Ctrl_F405_private.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Ctrl_F405_types.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Mixer_F405.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Mixer_F405_private.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/LKM_AW_Mixer_F405_types.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/complex_types.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/rt_nonfinite.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/MW_target_hardware_resources.h
+/firmware/stm32/LKM_BNO086_Bringup/Core/Inc/rtwtypes.h
 
 # Additional generated model/IDE artifacts (public source remains explicit)
 *.slx.r2026b

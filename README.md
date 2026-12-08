@@ -1,135 +1,86 @@
 # STM32 Flight System
 
-**STM32F405RGT6 커스텀 비행제어 보드의 회로·PCB 설계, Roll/Pitch 제어 모델, 펌웨어 통합과 소프트웨어 검증을 기록하는 학생 개인 프로젝트입니다.**
+## 프로젝트 소개
 
-**현재 단계 · 2026-11-06:** MATLAB/Simulink 모델과 생성 C 코드, BNO086·ICM-20602 진단 경로, 100Hz 스케줄러, Feedback Gate 및 가상 Mixer/Fail-safe를 구현하고 호스트 SIL과 ARM 컴파일을 확인했습니다. **실물 MCU 실행·센서 SPI·ESC/모터·비행은 미검증**입니다. 생산 펌웨어의 제어/출력 잠금은 유지합니다.
+**LKM_FC_V1은 STM32F405RGT6 기반의 쿼드콥터 비행제어 보드입니다.** Altium에서 36 × 36 mm 보드의 회로와 4층 PCB를 설계하고, 양면 실장과 핀헤더 납땜을 마친 보드를 기체에 장착했습니다. 조종 입력이 모터 명령으로 이어지는 과정과 비행 중 자세·고도 변화를 무선으로 기록했습니다.
 
-제조 상태는 기존 기록(2026-11-02: 부품 입고 및 제조사 수락·CAM·공정 승인 대기)을 보존합니다. 이번 소프트웨어 정리는 새로운 제조 승인이나 입고 상태 확인이 아닙니다.
+## 실제 PCB 및 비행 시연
 
-## 개발 현황
+| 조립을 마친 PCB | 수동 비행 영상 |
+| --- | --- |
+| [![STM32 MCU와 18핀 PWM 헤더가 보이는 PCB 상면](media/pcb/front.jpg)](hardware/LKM_FC_V1/manufacturing/README.md) | [![비행 중인 쿼드콥터. 누르면 외부 카메라 영상이 열립니다.](media/videos/r16-flight.jpg)](media/videos/r16-flight.mp4) |
 
-| 영역 | 확인한 상태 | 남은 범위 |
-|---|---|---|
-| 회로·PCB / R10·R11 | 설계 및 해당 릴리스의 로컬 CAM 대조 완료 | 제조사 승인·실물 전기/EMI/열 검증 |
-| 제어 모델 | 싱글·이중 루프, Roll/Pitch, anti-windup, bounded mixer 구현 | 실측 기체 파라미터와 게인 조정 |
-| 코드 생성 | `LKM_AW_Core_F405` + Ctrl/Mixer, single precision, 10ms | 실제 MCU 주기 및 센서 결합 검증 |
-| 센서 펌웨어 | BNO086 SPI2 부분 SHTP/SH-2, ICM-20602 SPI1 자이로/진단 구현 | 실물 통신, startup, 축/부호 확인 |
-| 스케줄러·안전 | 수신 시각 비교, ring buffer, 100Hz, frame contract, 출력 잠금 | 실제 ISR 지터·RC/VBAT·ESC 검증 |
-| ARM 빌드 | 공개 복사본 55개 translation unit 컴파일·링크 성공 | MCU 실행·flash 시험은 수행하지 않음 |
-| 통합 Host SIL | 26,860/26,860 조건 검사, 15개 독립 시나리오 통과 | 하드웨어·비행 성능을 의미하지 않음 |
+[PCB 하면](media/pcb/back.jpg) · [GPS를 장착한 기체](media/aircraft/gps-installed.jpg) · [같은 시험의 실시간 계측 영상](media/videos/r16-telemetry.mp4)
 
-## 하드웨어 설계 — LKM_FC_V1
+## 핵심 개발 성과
 
-| 항목 | 설계 사양 |
-|---|---|
-| MCU | STMicroelectronics STM32F405RGT6, LQFP64 |
-| IMU | CEVA BNO086 / TDK InvenSense ICM-20602 |
-| Barometer | STMicroelectronics LPS22HH |
-| EEPROM | Microchip AT24C08C |
-| Power Protection | TPS259531 eFuse, TVS, 역극성 보호 |
-| LDO | TPS7A9001, 3.3 V rail |
-| Communication | SPI, I²C, UART |
-| RC Input / ESC Output | iBUS / PWM 6CH |
-| Debug | SWD, UART, Status LED, Buzzer |
-| PCB | 36×36 mm, 4-Layer, 1.2 mm 제조 조건 |
-| CAD | Altium Designer 26.3 |
+| 영역 | 결과 |
+| --- | --- |
+| 보드 설계·제작 | MCU, 두 IMU, 기압계, GPS·조종기 인터페이스와 6채널 PWM을 한 보드에 통합했습니다. 제조 출력에서 96개 네트와 공장 실장 위치 139개를 대조했습니다. |
+| 임베디드·지상 통신 | 조종기 중립 처리, 기압 영점 설정, GPS 패킷 유효성 검사와 무선 진단을 구현해 기체와 지상 화면에서 같은 신호를 추적했습니다. |
+| 모델 기반 제어 | Roll·Pitch 이중 루프를 설계하고 C 코드를 생성했습니다. 호스트에서 정상 동작과 오류·복구를 포함한 15개 시나리오를 시험했습니다. |
+| 실기체 시험 | 수동 비행 중 자세와 네 모터의 타이머 명령을 기록했습니다. 계측 영상의 세 시점에서 네 명령값이 모두 CSV와 일치했습니다. |
 
-### PCB 3D 배치
-
-<img src="hardware/LKM_FC_V1/3d-view/LKM_FC_V1_3D_Top_View.png" alt="Top: 중앙 STM32F405, 왼쪽 HSE, 오른쪽 PWM 헤더" width="50%">
-
-**Top** — 중앙의 STM32F405RGT6(U1), 왼쪽의 HSE 크리스털(Y1), 오른쪽의 18핀 PWM 헤더(J8)를 볼 수 있습니다.
-
-<img src="hardware/LKM_FC_V1/3d-view/LKM_FC_V1_3D_Bottom_View.png" alt="Bottom: 부저와 인터페이스 부품, PWM 헤더의 관통 단자열" width="50%">
-
-**Bottom** — 뒷면에서 본 부저(BZ1)와 인터페이스 부품 배치입니다. 앞면 오른쪽의 J8 단자열이 이 시점에서는 왼쪽에 보입니다. 두 그림은 Altium Designer 26.3에서 직접 설계한 보드의 CAD 렌더링이며 실물 사진이 아닙니다.
-
-설계의 주요 검토 대상은 MCU 전원·VCAP·클록, 센서 디커플링, SPI 귀환 경로, 전원 기동, 외부 신호 보호, 장착홀과 커넥터의 간섭입니다. 제조 데이터는 저장 PCB와 구리·드릴·부품배치를 대조했습니다.
-
-- [회로도](hardware/LKM_FC_V1/schematic/LKM_FC_V1_Schematic.pdf): 5개 회로 블록
-- [PCB Layout](hardware/LKM_FC_V1/pcb-layout/LKM_FC_V1_PCB_Layout.pdf): Top / Inner 1 / Inner 2 / Bottom
-- [Assembly BOM](hardware/LKM_FC_V1/bom/LKM_FC_V1_BOM.pdf): 공장 실장용 52 MPN 그룹 / 139개 위치. 전체 회로도 부품 목록과는 범위가 다릅니다.
-- [설계 설명](docs/hardware-design.md) · [제조 데이터 관리](hardware/LKM_FC_V1/manufacturing/README.md)
-
-PDF는 2026-11-02에 확보한 문서 스냅샷입니다. 회로·레이어 내용은 유지하고, 공개용 회로도·PCB PDF의 개인 저자 메타데이터만 제거했습니다. R10/R11 검증은 해당 릴리스 시점의 증거로 구분합니다. 공개 PDF 자체를 발주용 Gerber나 새로운 제조 승인으로 취급하지 않습니다.
-
-## MATLAB/Simulink 제어 개발
-
-P/PI/PID 비교에서 Roll/Pitch cascade 제어, 포화된 모터 모델의 achieved torque를 되먹임하는 anti-windup까지 확장했습니다. 최종 `LKM_AW_Ctrl_F405` 생성 코드의 구성은 **외부 각도 P(2.0), 내부 각속도 PI(Kp=0.05, Ki=0.2), tracking gain 2.0, Ts=0.01s**입니다. PID 계열 개발 과정과 최종 PI 구현을 구분하며 실기체용 튜닝값으로 주장하지 않습니다.
-
-`LKM_AW_Core_F405`는 Ctrl/Mixer를 참조합니다. 입력은 각도 rad·각속도 rad/s·총 모델 추력 N, 출력은 가상 모터 추력 N 및 토크 N·m입니다. Mixer는 4개 출력에 0~2N 시험 제한을 두며 yaw 계수는 0입니다. 완성된 3축 비행제어기가 아닙니다.
-
-[모델·파라미터·생성 코드 대응](docs/control-models.md) · [모델](control/simulink/) · [MATLAB 재현 도구](control/matlab/) · [기존 응답 비교 결과](control/simulations/)
-
-## STM32 펌웨어 구성
+## 시스템 아키텍처
 
 ```mermaid
 flowchart LR
-    A[BNO086 SPI2 / 부분 SH-2] --> T[수신 시각·유효성 검사]
-    B[ICM-20602 SPI1 자이로] --> T
-    T --> S[100Hz / buffer / frame contract]
-    S --> G[Feedback Gate / 축 검증 잠금]
-    G --> C[생성 Roll/Pitch PI + tracking]
-    C --> M[가상 Quad-X Mixer]
-    R[합성 RC·배터리·heartbeat] --> F[Host Arming / Fail-safe]
-    F --> M
-    M --> L[생산 펌웨어: ESC 출력 잠금]
+    S["IMU 2개 · 기압계"] -->|SPI| MCU["STM32F405RGT6"]
+    RC["조종기 수신기"] -->|iBUS| MCU
+    GPS["M8N GPS"] -->|UBX| MCU
+    MCU -->|PWM| ESC["ESC · 모터 4개"]
+    MCU -->|무선 텔레메트리| PC["지상 PC"]
+    PC --> SS["Serial Studio · CSV 기록"]
+    PC --> BR["MAVLink 브리지 · QGroundControl"]
 ```
 
-위 제어 체인은 호스트 fixture에서 합성 입력으로 검증했습니다. `main.c`의 진단 service 연결과 ARM 빌드가 존재하지만 `DualIMU_Init(false)`, Shadow off, frame lock, actuator hard lock을 유지합니다. 실제 iBUS·VBAT·GPS·LPS22HH·EEPROM·ESC 출력 경로 전체가 구현됐다고 주장하지 않습니다.
+센서 세 개는 각각 독립된 SPI 버스를 쓰고, GPS와 조종 입력은 별도 UART로 수신합니다. 보드는 여섯 채널을 제공하며 시험 기체는 그중 네 채널을 사용했습니다. [전원·버스·타이머 연결](docs/system-architecture.md)
 
-[펌웨어 구조](docs/firmware-architecture.md) · [빌드·의존성](docs/reproduction.md) · [소스·라이선스 범위](docs/source-and-license.md)
+## 하드웨어 및 PCB 설계
 
-## 통합 SIL 결과
+외부 5 V 입력에 TVS, 역극성 보호, eFuse를 두고 MCU와 센서에 3.3 V를 공급합니다. 양면 배치에서는 IMU 주변의 GND 귀환 경로, 클록 배선과 디커플링을 검토했습니다. [회로도 PDF](hardware/LKM_FC_V1/schematic/LKM_FC_V1_Schematic.pdf) · [PCB 레이아웃 PDF](hardware/LKM_FC_V1/pcb-layout/LKM_FC_V1_PCB_Layout.pdf) · [설계 설명](docs/hardware-design.md)
 
-원본 실행 `sil_v1_20261106_040855`와 공개 복사본의 재실행 결과를 대조했습니다. **26,860은 반복 조건 검사 수이며 독립 시험 시나리오는 15개**입니다. 정상 조건에서 1,000회 가상 100Hz step, fault/recovery 14개, 생산 hard lock 13/13, runner 안전성 10/10을 확인했습니다. 수신 timestamp 비교는 물리적 IMU 취득시각 동기화가 아닙니다.
+<details>
+<summary>Altium PCB 3D 렌더링 · 상면과 하면</summary>
 
-다음 네 그래프는 **Synthetic Host SIL / Not Hardware or Flight Validation**입니다. 플랜트는 임의의 J=0.025kg·m², D=0.11N·m·s/rad이며 실제 QAV210을 식별한 모델이 아닙니다. 출력 N은 PWM/DShot 또는 실측 추력이 아닙니다.
+<img src="hardware/LKM_FC_V1/3d-view/LKM_FC_V1_3D_Top_View.png" alt="Altium 상면 렌더링, 중앙 MCU와 가장자리 PWM 헤더" width="48%">
+<img src="hardware/LKM_FC_V1/3d-view/LKM_FC_V1_3D_Bottom_View.png" alt="Altium 하면 렌더링, 부저와 헤더 관통 단자" width="48%">
 
-![합성 목표각과 응답](testing/plots/integrated-sil/01_attitude_synthetic.png)
+</details>
 
-![가상 모터 모델 추력](testing/plots/integrated-sil/02_virtual_mixer_thrust.png)
+## PCB 제작 및 조립
 
-![합성 RC 손실과 명시적 복구](testing/plots/integrated-sil/03_failsafe_recovery_states.png)
+Gerber·드릴·실장 좌표를 저장 설계와 대조했습니다. 양면 SMT 실장 후 Samtec 헤더 네 곳을 직접 납땜했습니다. 조립 기록에서 헤더가 비어 있는 보드와 완성된 보드, 제조사가 제공한 X-ray를 비교할 수 있습니다. [조립 전후 사진과 X-ray](hardware/LKM_FC_V1/manufacturing/README.md) · [조립 BOM PDF](hardware/LKM_FC_V1/bom/LKM_FC_V1_BOM.pdf)
 
-![Fail-safe 가상 출력 차단](testing/plots/integrated-sil/04_failsafe_output_zero.png)
+## 임베디드 펌웨어 개발
 
-[6단계 검증과 나머지 그래프](docs/validation.md) · [실제 실행 CSV/JSON/보고서](testing/offline-sil/results/sil_v1_20261106_040855/) · [재현 절차](docs/reproduction.md)
+탑재 펌웨어는 자세·각속도와 iBUS 입력을 읽어 네 모터의 타이머 명령을 갱신합니다. 무선 프레임에 기압·GPS 유효 상태와 모터 명령을 함께 담아 지상에서 제어 입력과 출력을 비교했습니다. STM32 센서 진단 코드에서는 두 IMU의 수신 시각, 100 Hz 스케줄링과 버퍼 누락도 검사합니다. [탑재 펌웨어와 모듈](firmware/flight-firmware/README.md) · [STM32 소스 구성](docs/firmware-architecture.md)
 
-## 실물 검증과 다음 단계
+## MATLAB/Simulink 기반 제어 알고리즘
 
-실제 LKM_FC_V1 MCU 실행, SPI 통신, 장착 축, 100Hz 지터, 수신기·배터리, ESC PWM·모터 및 비행 시험은 아직 수행하지 않았습니다. 부품·제조 조건을 확인한 뒤 전원/SWD → 센서/축 → 주기·통신 → 프로펠러 없는 ESC bench → 기체 통합 → 비행 순서로 별도 검증합니다.
+외부 각도 루프와 내부 각속도 루프를 구성하고, 모터 명령이 포화됐을 때 믹서가 낼 수 있는 토크를 적분기로 되먹였습니다. Simulink 모델과 생성 C의 여섯 신호를 각각 1,001개 표본에서 비교했습니다. 생성 C의 검증 범위는 호스트 SIL과 Cortex-M4 빌드이며, 실제 비행 데이터는 위 탑재 펌웨어에서 취득했습니다. [제어 모델과 신호 흐름](docs/control-models.md) · [재현 결과](docs/reproduction-results.md)
 
-QAV210 계열 기체 통합은 예정입니다. PCB의 PWM6CH는 J8 18핀 헤더이며 현재 모의 Mixer는 4개 모터만 대상으로 합니다. J1·J4·J5·J8 수동 납땜, Molex J2·J3 공장 조립 방침을 유지합니다. 실물 사진·센서 데이터·비행 영상 폴더는 증거가 생긴 뒤 채웁니다.
+## 센서 및 통신 검증
 
-## 로컬 재현
+기체를 기울이며 자세 표시의 변화를 관찰하고, 기압 기준 상대 고도와 상승 속도를 Serial Studio 화면과 CSV에서 대조했습니다. GPS는 유효한 위치·자세를 무선 링크와 지상 브리지를 통해 QGroundControl에 전달했습니다. [자세 변화 영상](media/videos/r3-attitude.mp4) · [GPS 수신 영상](media/videos/gps-reception.mp4) · [지상 시험과 고도 그래프](testing/bench-tests/README.md)
 
-Python 3.10 이상과 host GCC/Clang을 준비하고 저장소 루트에서 실행합니다. 그래프에는 Matplotlib이 필요합니다.
+## 실제 비행 시험 및 데이터 분석
 
-```text
-python -m pip install -r testing/offline-sil/requirements.txt
-python testing/offline-sil/run_integrated_sil.py
-python testing/offline-sil/tests/test_runner_safety.py
-```
+아래 그래프는 수동 비행 세션 3,144행 중 계측 영상과 대조한 구간입니다. 위쪽은 기체 자세, 아래쪽은 네 모터의 타이머 명령입니다. 타이머 값의 단위는 tick입니다. [영상·CSV의 세 시점 대조표](testing/flight-tests/README.md) · [실측 데이터와 열 정의](testing/sensor-data/README.md)
 
-결과는 `.local/sil-runs/`의 새 폴더에 저장하며 원본 검증 CSV를 덮어쓰지 않습니다. 자동 flash/모터 출력은 없습니다. MATLAB·ARM 별도 실행 방법과 한계는 [재현 문서](docs/reproduction.md)를 참고합니다.
+![수동 비행에서 기록한 자세와 네 모터 타이머 명령, CSV 경과시간 250~310초](testing/plots/measured/r16-attitude-commands.png)
+
+## 개발 환경
+
+Altium Designer 26.3으로 회로와 PCB를 설계하고 STM32CubeIDE로 임베디드 코드를 빌드했습니다. 제어 모델과 생성 코드는 MATLAB/Simulink R2026b, GCC와 Python으로 시험했습니다. 지상 계측에는 Serial Studio와 QGroundControl을 사용했습니다. [도구 버전과 재현 명령](docs/reproduction.md) · [개발 중 해결한 문제](docs/engineering-notes.md)
 
 ## 저장소 구조
 
-```text
-hardware/LKM_FC_V1/   기존 회로도·레이아웃·BOM PDF와 제조 기록
-control/simulink/    선별한 모델 21개 (참조 모델 포함)
-control/matlab/      원본 분석 복사본·setup·Normal/SIL 실행·파라미터 목록
-control/simulations/ 기존 응답 분석 기록
-firmware/stm32/      최소 CubeIDE 프로젝트와 실제 설치된 C/H
-firmware/drivers/    단일 원본 코드 위치 및 모듈 안내
-firmware/generated/  모델 ↔ 생성 코드 매핑 (중복 C 복사 없음)
-testing/offline-sil/ 실제 회귀 runner·test·trace·6단계 근거
-testing/plots/       실제 trace CSV 기반 PNG 6장
-testing/bench-tests/ 실물 시험 결과 없음
-testing/flight-tests/비행 시험 결과 없음
-docs/               구조·검증·재현·출처·무결성
-media/              실물/조립 자료 준비 위치
-```
-
-원본 CAD, 제조 ZIP, 구매/계정 정보, vendor HAL/CMSIS, build/cache, 과거 패키지 전체는 포함하지 않습니다. 새 저장소 LICENSE를 부여하지 않았습니다. 생성 코드의 Academic License와 ST 저작권 표시는 유지하며 [출처 및 사용 조건](docs/source-and-license.md)을 따릅니다.
+| 경로 | 내용 |
+| --- | --- |
+| [hardware](hardware/LKM_FC_V1/) | 회로도·PCB·BOM PDF, Altium 3D 렌더링, 제작·조립 기록 |
+| [firmware](firmware/) | STM32 센서 진단, 생성 C 연동, 기체 탑재 모듈 |
+| [control](control/) | Simulink 모델, MATLAB 분석 스크립트, 제어 응답 |
+| [testing](testing/) | 실측 CSV, 그래프, 비행 기록, 호스트 SIL 시험 |
+| [media](media/) | 실물 PCB·기체 사진, X-ray, 시험 영상 |
+| [docs](docs/) | 설계 설명, 검증·재현 기록, [참고 소스와 라이선스](docs/source-and-license.md) |
