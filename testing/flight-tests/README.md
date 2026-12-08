@@ -1,29 +1,37 @@
-# 수동 비행과 모터 명령 계측
+# 비행 시험
 
-LKM_FC_V1을 장착한 쿼드콥터를 수동 조종하면서 외부 카메라로 기체를, Serial Studio로 자세와 네 모터의 타이머 명령을 기록했습니다. 아래 이미지를 누르면 각각의 영상이 열립니다.
+LKM_FC_V1 탑재 기체의 수동 비행 및 Serial Studio 계측.
 
-| 이륙부터 착륙까지 · 카메라 영상 | 같은 시험의 자세·모터 명령 · 지상 계측 |
-| --- | --- |
-| [![공중에 떠 있는 기체](../../media/videos/r16-flight.jpg)](../../media/videos/r16-flight.mp4) | [![Serial Studio의 자세·모터 명령 위젯](../../media/videos/r16-telemetry.jpg)](../../media/videos/r16-telemetry.mp4) |
+| Flight Demo | Telemetry |
+| :---: | :---: |
+| [![비행 영상](../../media/videos/r16-flight.jpg)](../../media/videos/r16-flight.mp4) | [![Telemetry 영상](../../media/videos/r16-telemetry.jpg)](../../media/videos/r16-telemetry.mp4) |
+| [비행 영상](../../media/videos/r16-flight.mp4) | [Telemetry 영상](../../media/videos/r16-telemetry.mp4) |
 
-## 계측 영상과 CSV 대조
+## 비행 계측
 
-계측 원본의 세 시점에서 화면의 네 CCR를 같은 순서로 CSV와 대조했습니다. 네 값이 각 행에서 모두 일치했습니다. 시각은 계측 영상 기준, 경과시간은 CSV 기록 시작 기준이며 행 번호에는 헤더를 포함합니다. [3,144행 실측 CSV](../sensor-data/r16-manual.csv)
+![수동 비행 자세 및 모터 명령](../plots/measured/r16-attitude-commands.png)
 
-| 계측 원본 시각(약) | CSV 행 | 경과시간(s) | M1 (tick) | M2 (tick) | M3 (tick) | M4 (tick) |
+[실측 CSV](../sensor-data/r16-manual.csv) · [데이터 정의](../sensor-data/README.md)
+
+## 영상–CSV 대조
+
+계측 영상의 3개 시점에서 M1~M4의 CCR 값이 CSV와 일치했습니다. CSV 행 번호는 헤더를 포함합니다.
+
+| 계측 영상 시각(약) | CSV 행 | 경과시간(s) | M1 (tick) | M2 (tick) | M3 (tick) | M4 (tick) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2초 | 2441 | 257.6294300 | 15542 | 15766 | 15202 | 15008 |
 | 18초 | 2591 | 273.5624472 | 13894 | 15918 | 16622 | 14564 |
 | 44초 | 2843 | 299.6605687 | 14244 | 16212 | 16190 | 14513 |
 
-![수동 비행 자세와 네 모터 타이머 명령](../plots/measured/r16-attitude-commands.png)
+전체 3,144행에서 고도 모드는 수동(0)이며, GPS 위치 유지 작동 코드 8은 관측되지 않았습니다. RTH·경유점은 모의 임무 표시입니다. CCR은 타이머 명령값이며 추력 실측값이 아닙니다.
 
-3,144행 모두 실제 고도 모드는 수동(0)이었고 실제 위치 유지 작동 코드 8은 관측되지 않았습니다. RTH·경유점 필드는 지상에 표시한 모의 임무 상태입니다. 그래프는 CSV에 있는 자세와 타이머 명령을 그린 것으로, 실제 모터 추력을 구하려면 별도 측정이 필요합니다.
+<details>
+<summary>시험 식별 및 미디어 기록</summary>
 
-## 시험 식별과 영상 시간축
+- R16 세션: CSV 경과 0.701215303초, 진단 버전 16, 자기장 수신 상태 1, 순번 93, X/Y/Z 14.1875 / −32.1875 / −35 µT.
+- 카메라 영상: 56.79초, 1280 × 720, 24 fps, H.264 / AAC 스테레오. 얼굴 모자이크 제공본에서 Adobe XMP만 제거했으며 영상·음성 패킷 및 시간축은 유지했습니다. 썸네일은 4.625초 프레임입니다.
+- 계측 영상: 약 56.87초. 두 영상의 공통 타임코드는 없으며, 위 대조표는 계측 영상과 CSV의 대응입니다.
 
-- 원본 세션은 R16입니다. CSV 시작 후 0.701215303초에 진단 버전 16, 자기장 수신 상태 1, 순번 93, X/Y/Z **14.1875 / −32.1875 / −35 µT**가 함께 기록됐습니다.
-- 외부 카메라 영상은 이륙부터 착륙까지 이어지는 56.79초의 현장 기록입니다. 제작자가 얼굴을 모자이크한 제공본에서 Adobe XMP만 제거했습니다. 영상은 H.264 1280 × 720, 24 fps이고 현장음은 AAC 스테레오입니다. 원래의 영상·음성 패킷과 시간축을 그대로 사용했습니다. 대표 이미지는 4.625초의 전체 프레임입니다. [파일별 SHA-256과 편집 기록](../../docs/evidence-manifest.json)
-- 계측 영상은 약 56.87초 동안 자세·모터 위젯을 보여줍니다. 카메라와 계측 화면에 공통 타임코드가 없으므로 표에 적은 시간은 계측 영상에만 적용됩니다.
+[미디어 해시 및 편집 기록](../../docs/evidence-manifest.json) · [펌웨어 식별](../../firmware/flight-firmware/README.md) · [재현 방법](../../docs/reproduction.md)
 
-[탑재 펌웨어의 시험 식별값](../../firmware/flight-firmware/README.md) · [데이터 열·원본 식별](../sensor-data/README.md) · [그래프 재현](../../docs/reproduction.md)
+</details>
