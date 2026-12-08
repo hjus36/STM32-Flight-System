@@ -1,4 +1,4 @@
-# F405 제어 모델과 C 코드 재생성
+# F405 코드 생성
 
 제어기와 믹서는 single 정밀도와 10 ms 주기를 사용합니다. 최상위 모델이 두 참조 모델을 호출하고 한 스텝 전의 실현 가능 토크를 제어기에 되먹입니다.
 
@@ -8,11 +8,11 @@
 | [LKM_AW_Ctrl_F405](../../control/simulink/LKM_AW_Ctrl_F405.slx) | 각도·각속도 오차를 요청 토크로 변환 |
 | [LKM_AW_Mixer_F405](../../control/simulink/LKM_AW_Mixer_F405.slx) | 모터별 추력 포화와 실현 가능 토크 계산 |
 
-## 공개본에서 임시 제외한 파일
+## 생성 C/H 파일
 
-[18개 파일의 정확한 상대경로](f405-files.json)는 [STM32 진단 프로젝트](../stm32/LKM_BNO086_Bringup/)를 기준으로 합니다. `sources`는 모델 C 세 개, 공통 상수와 비유한수 처리 소스 등 5개입니다. `headers`는 모델별 API·private·types 헤더 9개와 공통 타입·런타임·타깃 헤더 3개입니다. `other_outputs`에는 같은 생성물 묶음에 있던 `rtwtypes.h` 1개가 있습니다. 기존 빌드의 직접 입력에서는 이 마지막 헤더를 참조하지 않습니다.
+[제외 파일 목록 (18개)](f405-files.json)는 [STM32 진단 프로젝트](../stm32/LKM_BNO086_Bringup/)를 기준으로 합니다. `sources`는 모델 C 세 개, 공통 상수와 비유한수 처리 소스 등 5개입니다. `headers`는 모델별 API·private·types 헤더 9개와 공통 타입·런타임·타깃 헤더 3개입니다. `other_outputs`에는 같은 생성물 묶음에 있던 `rtwtypes.h` 1개가 있습니다. 기존 빌드의 직접 입력에서는 이 마지막 헤더를 참조하지 않습니다.
 
-직접 작성한 [Preview](../stm32/LKM_BNO086_Bringup/Core/Src/lkm_aw_core_preview.c)와 [Shadow](../stm32/LKM_BNO086_Bringup/Core/Src/lkm_aw_shadow.c)에서 센서 입력을 모델 인터페이스에 연결하는 방식을 볼 수 있습니다. 이전 빌드의 파일 식별값과 배포 범위는 별도로 기록했습니다. [기준 해시](../../docs/source-manifest.json) · [출처와 라이선스](../../docs/source-and-license.md)
+모델 입력 연동: [Preview](../stm32/LKM_BNO086_Bringup/Core/Src/lkm_aw_core_preview.c) · [Shadow](../stm32/LKM_BNO086_Bringup/Core/Src/lkm_aw_shadow.c). [기준 해시](../../docs/source-manifest.json) · [출처와 라이선스](../../docs/source-and-license.md)
 
 ## 로컬에서 타깃 C 생성
 

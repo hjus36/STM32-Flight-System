@@ -1,8 +1,8 @@
-# 오프라인 재현 결과
+# 시험 재현 결과
 
 [실행 방법](reproduction.md) · [소스 SHA-256](source-manifest.json) · [검증 범위](validation.md)
 
-## 현재 공개 범위에서 재확인한 시험
+## 재현 환경별 결과
 
 | 실행에 사용한 자료 | 결과 |
 | --- | --- |
@@ -39,11 +39,11 @@ MATLAB에서는 `addpath('control/matlab'); setup_portfolio();` 후 표의 함�
 
 보관본 `sil_v1_20261106_040855`와 호스트 재실행의 CSV는 SHA-256이 `e326a9e2616627b3c9c04381fd790ff7476d128b04b94dc9c59434451621a432`로 일치했습니다. 15개 시나리오의 5,472행 모두 `esc_enabled`와 `controller_ready`가 0이었습니다. `virtual_valid`가 0인 행에서는 네 모터의 모델 추력도 모두 0이었습니다. 26,860은 각 스텝에서 검사한 조건의 누계입니다.
 
-[호스트 SIL 그래프 6장](../testing/plots/integrated-sil/)은 보존한 합성 실행 CSV를 `plot_sil.py`로 다시 그렸습니다. CSV 선택·단위 변환·first-fault 집계는 plotter에 있으며 **Synthetic Host SIL / Not Hardware or Flight Validation** 문구를 그림마다 표시했습니다. 그래프 title/축/단위/legend가 잘리지 않는지 육안 검토했습니다. 수치는 새로 만들거나 실측으로 재표시하지 않았습니다.
+[호스트 SIL 그래프 6장](../testing/plots/integrated-sil/)은 보존한 합성 실행 CSV를 `plot_sil.py`로 다시 그렸습니다. CSV 선택·단위 변환·first-fault 집계는 plotter에 있으며 **Synthetic Host SIL / Not Hardware or Flight Validation** 문구를 그림마다 표시했습니다.
 
 ARM ELF의 SHA-256은 `9f128746091cc478a9899d6107e4f68d2dd283870b4ccf3ee25cf286cb550249`입니다. 디버그 경로와 도구 버전에 따라 달라질 수 있습니다. ELF 자체는 배포하지 않습니다.
 
-## 실패·경고 및 미검증 범위
+## 경고 및 검증 범위
 
 - 첫 호스트 실행에서 C 실행과 CSV 기록은 성공했고 Matplotlib이 없어 그래프 생성이 중단됐습니다. Matplotlib 설치 환경에서 전체 시험을 다시 수행했습니다.
 - MATLAB `run`이 작업 디렉터리를 변경해 모델 조회가 실패했습니다. 조회 스크립트의 위치를 기준으로 경로를 해석한 뒤 모델 21개를 다시 확인했습니다.

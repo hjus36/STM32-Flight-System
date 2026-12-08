@@ -1,18 +1,18 @@
-# 검증 기록
+# 검증 결과
 
-기체 시험에서는 지상으로 수신한 계측값을, 제조 검토에서는 저장 설계와 제조 출력을 대조했습니다. 호스트 시험에는 합성 입력과 가상 플랜트를 사용했습니다.
+실기체 계측, PCB 제조 데이터, 합성 Host SIL 및 ARM 빌드 검증.
 
 ## 실물 보드와 기체 계측
 
-| 시험 | 관측한 결과 | 판독 범위 |
+| 시험 | 결과 | 검증 범위 |
 | --- | --- | --- |
 | 제작·조립 | 실물 상·하면, 수동 납땜 전후 사진, 제조 X-ray | 양면 실장과 헤더 작업을 확인했습니다. 수령 보드를 특정 제조 ZIP에 연결하는 로트 기록과 X-ray 판정서는 미확보입니다. [조립 자료](../hardware/LKM_FC_V1/manufacturing/README.md) |
 | 기체 자세 · R3 | 실내 구동, 수동 기울임과 자세 표시 변화 | 절대 축 교정·자세 오차에는 독립 기준기가 필요합니다. [자세 영상](../media/videos/r3-attitude.mp4) |
 | GPS·무선 관제 | 유효 GPS 데이터가 브리지를 거쳐 QGroundControl에 전달됨 | 수신 경로를 확인했습니다. 절대 위치 오차와 무선 패킷 손실률은 측정하지 않았습니다. [GPS 시험](../testing/bench-tests/README.md) |
-| 상대 고도 · R6 | 수동 모드 2,434행. 상대 고도·상승 속도, 스로틀과 스위치 값을 화면과 대조 | 원시 압력·온도는 모두 결측입니다. [동일 표본 대조](../testing/bench-tests/README.md) |
+| 상대 고도 · R6 | 수동 모드 2,434행. 상대 고도·상승 속도, 스로틀과 스위치 값을 화면과 대조 | 원시 압력·온도는 모두 결측입니다. [기압 시험](../testing/bench-tests/README.md) |
 | 수동 비행 · R16 | 수동 모드 3,144행. 자세·자기장·네 모터 CCR, 계측 영상의 세 시점과 일치 | 위치 유지 작동 코드 8은 관측되지 않았습니다. 모터 CCR는 타이머 명령입니다. [비행 시험](../testing/flight-tests/README.md) |
 
-원본 필드·단위·데이터 해시와 탑재 펌웨어 식별값을 함께 보존했습니다. 시험 당시 Flash 해시, 리셋 직후의 센서 식별 응답부터 첫 표본까지 이어지는 로그는 확보되지 않았습니다. [실측 자료 목록](evidence-manifest.json) · [탑재 펌웨어 식별](../firmware/flight-firmware/README.md)
+시험 당시 Flash 해시 및 리셋 직후 센서 식별 로그는 미확보입니다. [실측 자료 목록](evidence-manifest.json) · [탑재 펌웨어 식별](../firmware/flight-firmware/README.md)
 
 ## 제조 출력과 CAD
 
@@ -22,7 +22,7 @@
 | R11 · Stage157 | Gerber 13개 레이어, NC Drill, 저장 PCB 배선·패드·GND와 실장 BOM·CPL을 대조했습니다. R10의 실크 DRC 기록을 승계했습니다. |
 | 설계 PDF·렌더링 | 회로도 5쪽, PCB 레이아웃 4쪽, BOM 2쪽. Altium 상·하면 렌더링의 외형과 주요 배치를 해당 면의 레이아웃과 대조했습니다. |
 
-R11의 누락 패드 중심, 분리 네트, 혼합 네트 구리 그룹은 각각 0건이었습니다. 제조사의 클리핑 후 실크, 마스크·스텐실 개구와 비아 캡 평탄도는 실물 검사 자료가 필요합니다. [하드웨어 설계](hardware-design.md) · [네트·드릴·실장 수량과 공정 검토](../hardware/LKM_FC_V1/manufacturing/README.md)
+R11의 누락 패드 중심, 분리 네트, 혼합 네트 구리 그룹은 각각 0건이었습니다. 제조사의 클리핑 후 실크, 마스크·스텐실 개구와 비아 캡 평탄도는 실물 검사 자료가 필요합니다. [하드웨어 설계](hardware-design.md) · [제작 기록](../hardware/LKM_FC_V1/manufacturing/README.md)
 
 ## 호스트 및 ARM 빌드 시험
 
@@ -35,9 +35,9 @@ R11의 누락 패드 중심, 분리 네트, 혼합 네트 구리 그룹은 각�
 | 가상 믹서·구동 가드 | guard 76/76, generated mixer 55/55, stack 25/25, production 28/28, monitor 34/34. 설치 검사 포함 247/247 |
 | 통합 Host SIL | 정상 1개(가상 스텝 1,000회)와 오류·복구 14개. 반복 조건 검사 26,860/26,860, 첫 fault는 합성 시간 1.21 s |
 
-표의 분모는 단계마다 표본, 조건 또는 설치 검사 수를 뜻합니다. 보관 trace로 runner 시험 10개를 다시 실행할 수 있습니다. 생성 C/H가 있는 작업 사본에서는 통합 SIL, production hard lock 13/13, ARM 번역 단위 55개의 컴파일·링크를 재현했습니다. 별도 Normal/SIL 시험에서는 출력 6개를 각각 1,001표본에서 대조했습니다. [단계별 보관 로그](../testing/offline-sil/evidence/) · [통합 SIL CSV·JSON](../testing/offline-sil/results/sil_v1_20261106_040855/) · [명령·경고·빌드 식별값](reproduction-results.md)
+표의 분모는 단계마다 표본, 조건 또는 설치 검사 수를 뜻합니다. 보관 trace로 runner 시험 10개를 다시 실행할 수 있습니다. 생성 C/H가 있는 작업 사본에서는 통합 SIL, production hard lock 13/13, ARM 번역 단위 55개의 컴파일·링크를 재현했습니다. 별도 Normal/SIL 시험에서는 출력 6개를 각각 1,001표본에서 대조했습니다. [단계별 보관 로그](../testing/offline-sil/evidence/) · [통합 SIL CSV·JSON](../testing/offline-sil/results/sil_v1_20261106_040855/) · [재현 결과](reproduction-results.md)
 
-## 합성 데이터로 확인한 동작
+## Host SIL 결과
 
 | 두 IMU의 호스트 수신 시각 차이 | 오류 유형별 첫 latch 시각 |
 | --- | --- |
@@ -45,6 +45,6 @@ R11의 누락 패드 중심, 분리 네트, 혼합 네트 구리 그룹은 각�
 
 여섯 그래프는 같은 가상 플랜트 trace를 사용합니다. 가상 출력이 무효인 모든 행에서 네 모델 추력은 0이고 전 구간에서 `esc_enabled`·`controller_ready`는 0이었습니다. `ARMED_VIRTUAL`은 이 시험의 내부 상태입니다. 원본 trace SHA-256은 `e326a9e2616627b3c9c04381fd790ff7476d128b04b94dc9c59434451621a432`입니다. [모델 자세 응답](../testing/plots/integrated-sil/01_attitude_synthetic.png) · [가상 모터 추력](../testing/plots/integrated-sil/02_virtual_mixer_thrust.png) · [복구 상태](../testing/plots/integrated-sil/03_failsafe_recovery_states.png) · [출력 차단](../testing/plots/integrated-sil/04_failsafe_output_zero.png)
 
-## 다음 실측 항목
+## 추가 검증 항목
 
 전원 기동·리플·온도는 계측기로, 6채널 PWM의 실제 펄스폭은 공통 시간 기준으로 확인할 항목입니다. 폐루프 고도·위치 유지 성능은 실제 모드 전환과 독립 기준값을 함께 기록해야 평가할 수 있습니다. 기체의 진동·공력·추진계 지연은 여기 수록한 합성 플랜트의 시험 범위 밖입니다.

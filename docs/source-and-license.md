@@ -2,9 +2,9 @@
 
 ## 기체 탑재 펌웨어
 
-LKM_FC_V1 탑재 펌웨어의 출발점은 M-HIVE STM32 드론 프로그래밍 강의의 `12-2. Yaw Heading Single PID Control` 프로젝트입니다. STM32 주변장치 초기화, 센서·수신기 드라이버, 자세 제어 예제를 참고했습니다. 공개 참고 저장소는 GNU GPL v3를 명시합니다. [M-HIVE 참고 소스](https://github.com/ChrisWonyeobPark/M-HIVE-STM32_drone_programming_course-MH-FC-FW1.0) · [원저장소 LICENSE](https://github.com/ChrisWonyeobPark/M-HIVE-STM32_drone_programming_course-MH-FC-FW1.0/blob/main/LICENSE)
+참고 펌웨어: M-HIVE STM32 드론 프로그래밍 강의 `12-2. Yaw Heading Single PID Control` (주변장치 초기화, 센서·수신기 드라이버, 자세 제어 예제). 공개 저장소의 라이선스는 GNU GPL v3입니다. [M-HIVE 참고 소스](https://github.com/ChrisWonyeobPark/M-HIVE-STM32_drone_programming_course-MH-FC-FW1.0) · [원저장소 LICENSE](https://github.com/ChrisWonyeobPark/M-HIVE-STM32_drone_programming_course-MH-FC-FW1.0/blob/main/LICENSE)
 
-프로젝트에서는 조종기 중립·자세 보정 관측, 기준 기압 관리, GPS 데이터 검증, 무선 진단과 지상 브리지를 확장했습니다. 실기 트리는 강의 제공물·벤더 코드·작성자 변경을 함께 포함하므로 이 저장소에는 모듈 설명과 식별값, 제작자가 기록한 계측·영상을 수록했습니다. 실기 소스 패키지와 바이너리는 공개 범위에서 제외했습니다. [탑재 모듈과 시험 식별](../firmware/flight-firmware/README.md)
+프로젝트에서는 조종기 중립·자세 보정 관측, 기준 기압 관리, GPS 데이터 검증, 무선 진단과 지상 브리지를 확장했습니다. 탑재 펌웨어의 전체 소스 및 바이너리는 공개 범위에서 제외했습니다. 모듈 설명, 시험 식별값, 실측 데이터 및 영상을 공개합니다. [탑재 펌웨어](../firmware/flight-firmware/README.md)
 
 ## 소스·자료별 출처
 
