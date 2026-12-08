@@ -1,6 +1,6 @@
-# 비행제어 보드의 신호 흐름
+# 시스템 아키텍처
 
-LKM_FC_V1에서 조종 명령, 센서 데이터, 모터 출력이 만나는 지점은 STM32F405RGT6입니다. 기체에서 사용한 신호를 지상으로도 전송해 조종 입력부터 출력 명령까지 추적했습니다. [회로도 PDF](../hardware/LKM_FC_V1/schematic/LKM_FC_V1_Schematic.pdf) · [탑재 펌웨어](../firmware/flight-firmware/README.md)
+STM32F405RGT6 기반 센서·조종 입력, 모터 출력 및 지상 계측 인터페이스. [회로도 PDF](../hardware/LKM_FC_V1/schematic/LKM_FC_V1_Schematic.pdf) · [탑재 펌웨어](../firmware/flight-firmware/README.md)
 
 | 경로 | 보드 연결 | 데이터와 용도 |
 | --- | --- | --- |
@@ -17,8 +17,8 @@ SPI1·SPI2·SPI3의 설계 클록은 각각 5.25·2.625·5.25 MHz입니다. GPS�
 
 ## 전원 경로
 
-외부 BEC의 5 V가 입력 TVS·역극성 보호·TPS259531 eFuse를 거쳐 `5V_PROT`에 도달하고, TPS7A9001이 MCU·센서용 3.3 V를 만듭니다. VBAT는 배터리 전압 감시 입력입니다. ESC는 자체 전원 경로에서 모터 동력을 공급받고 J8 가운데 전원 접점은 회로에서 개방되어 있습니다. [전원 및 레이아웃 설계](hardware-design.md)
+외부 BEC의 5 V가 입력 TVS·역극성 보호·TPS259531 eFuse를 거쳐 `5V_PROT`에 도달하고, TPS7A9001이 MCU·센서용 3.3 V를 만듭니다. VBAT는 배터리 전압 감시 입력입니다. ESC는 자체 전원 경로에서 모터 동력을 공급받고 J8 가운데 전원 접점은 회로에서 개방되어 있습니다. [전원·PCB 설계](hardware-design.md)
 
-## 기체에서 지상 기록까지
+## Telemetry 및 지상 관제
 
-기체는 조종 입력·자세·기압·GPS 상태와 네 모터의 타이머 명령을 무선으로 전송합니다. Serial Studio가 진단 프레임을 해석하고 PC의 기록 시작을 기준으로 경과시간을 붙입니다. GPS 브리지는 유효 데이터를 MAVLink로 변환해 QGroundControl에 전달합니다. 모델 시험에서는 같은 물리량을 합성 입력으로 공급해 100 Hz 연산, 포화 처리, 출력 차단을 검사합니다. [실측 열 정의](../testing/sensor-data/README.md) · [모델 시험](control-models.md)
+기체는 조종 입력·자세·기압·GPS 상태와 네 모터의 타이머 명령을 무선으로 전송합니다. Serial Studio가 진단 프레임을 해석하고 PC의 기록 시작을 기준으로 경과시간을 붙입니다. GPS 브리지는 유효 데이터를 MAVLink로 변환해 QGroundControl에 전달합니다. 모델 시험에서는 같은 물리량을 합성 입력으로 공급해 100 Hz 연산, 포화 처리, 출력 차단을 검사합니다. [실측 데이터](../testing/sensor-data/README.md) · [모델 시험](control-models.md)
