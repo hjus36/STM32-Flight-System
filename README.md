@@ -18,21 +18,11 @@
 - 무선 Telemetry, Serial Studio 실시간 계측, QGroundControl 연동
 - MATLAB/Simulink Roll·Pitch 제어 모델 설계, 코드 생성 및 SIL 검증
 
-## 시스템 구성
+## 시스템 아키텍처
 
-```mermaid
-flowchart LR
-    IMU["BNO086 · ICM-20602"] -->|SPI| MCU["STM32F405"]
-    BARO["LPS22HH"] -->|SPI| MCU
-    RC["RC Receiver"] -->|iBUS| MCU
-    GPS["M8N GPS"] -->|UBX| MCU
-    MCU -->|PWM| ESC["ESC · BLDC Motor × 4"]
-    MCU -->|Telemetry| PC["Ground Station"]
-    PC --> SS["Serial Studio · CSV"]
-    PC --> BR["MAVLink · QGroundControl"]
-```
+![LKM_FC_V1 System Architecture](media/diagrams/system-architecture.png)
 
-[시스템 아키텍처](docs/system-architecture.md)
+[상세 시스템 구성](docs/system-architecture.md)
 
 ## 하드웨어 설계 및 제작
 
