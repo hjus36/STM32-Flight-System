@@ -51,7 +51,7 @@ flowchart LR
 | PCB | 36 × 36 mm · 4-Layer · 1.2 mm |
 | 제작 | 양면 SMT 139개 실장 위치 · 핀헤더 수동 납땜 |
 
-### PCB Layout & 3D View
+### PCB 3D View
 
 | Top | Bottom |
 | :---: | :---: |
@@ -61,7 +61,7 @@ flowchart LR
 
 ### 제작 및 조립
 
-| SMT 실장 | 조립 완료 |
+| 핀헤더 납땜 전 | 조립 완료 · 하면 |
 | :---: | :---: |
 | <img src="media/pcb/before-headers.jpg" alt="핀헤더 납땜 전" width="400"> | <img src="media/pcb/back.jpg" alt="조립된 PCB 하면" width="400"> |
 
@@ -69,13 +69,15 @@ flowchart LR
 
 ## 임베디드 펌웨어
 
+탑재 펌웨어의 기능 및 별도 센서 진단 프로젝트를 정리했습니다. 탑재 펌웨어의 전체 소스는 공개하지 않습니다.
+
 | 모듈 | 주요 기능 |
 | --- | --- |
 | Sensor | IMU 자세·각속도, 기압 데이터 |
 | Flight Control | 조종기 중립 처리, 자세 제어, 모터 명령 |
 | Altitude / GPS | 기압 영점 설정, 상대 고도·상승 속도, UBX 데이터 검증 |
 | Telemetry | 센서·제어 데이터 송신, Serial Studio, MAVLink 브리지 |
-| Diagnostics | IMU 수신 시각 비교, 100 Hz 스케줄링, 링 버퍼 검사 |
+| Sensor Diagnostics (별도 시험 프로젝트) | IMU 수신 시각 비교, 100 Hz 스케줄링, 링 버퍼 검사 |
 
 [탑재 펌웨어](firmware/flight-firmware/README.md) · [STM32 센서 진단 코드](firmware/README.md) · [펌웨어 아키텍처](docs/firmware-architecture.md)
 
