@@ -83,10 +83,22 @@
     },
     {
       "file": "media/videos/r16-flight.mp4",
-      "source": "비행테스트.mp4",
-      "source_sha256": "a4ebdf4813dcc824f1529911f827a1443ec0297f31393a1d35115b98d7b612c7",
-      "public_sha256": "bdc52e37a21c4fd66a0ecf89b1f30db76e71e2fd3399389a0b6959fabbb628a7",
-      "processing": "camera excerpts 0–2.75, 12.5–17.5, 26.8–32.8 and 55.75–56.75 s, in order at original speed; reframed; H.264, no audio, subtitles, chapters or source metadata"
+      "source": "flight.mp4",
+      "source_sha256": "21ef33173f42cc1a6dd0b8349f56559215824d7fe98951c0d5f913461bfc0321",
+      "public_sha256": "d8b44ebb3693390c68c3c612006124d0de82f3682bb61b64a0e22b8daaefa1fa",
+      "processing": "Complete continuous recording as supplied with face blurring. Replaced only the 7,277-byte Adobe XMP UUID atom with zero-filled MP4 free space. No cuts, crop, resize or re-encoding. All 1,363 video and 2,446 audio packets and their timestamps match the supplied file.",
+      "media": {
+        "duration_s": 56.79,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "video_codec": "H.264 Main",
+        "audio_codec": "AAC-LC",
+        "audio_sample_rate_hz": 44100,
+        "audio_channels": 2,
+        "bytes": 53357127
+      },
+      "supersedes_public_sha256": "bdc52e37a21c4fd66a0ecf89b1f30db76e71e2fd3399389a0b6959fabbb628a7"
     },
     {
       "file": "media/videos/r16-telemetry.mp4",
@@ -98,9 +110,10 @@
     {
       "file": "media/videos/r16-flight.jpg",
       "source": "r16-flight.mp4",
-      "source_sha256": "bdc52e37a21c4fd66a0ecf89b1f30db76e71e2fd3399389a0b6959fabbb628a7",
-      "public_sha256": "04179019f535791f5eb97fe46a5c7d85ef9e128c03b21bc83a929fb16a09290e",
-      "processing": "frame from reviewed public excerpt at 5 s"
+      "source_sha256": "d8b44ebb3693390c68c3c612006124d0de82f3682bb61b64a0e22b8daaefa1fa",
+      "public_sha256": "af9bb7e7bc2e0f32fd95df471d8cdf7a01c794e38434c6d596aa4fbf445caa8b",
+      "processing": "Full 1280 x 720 frame at 4.625 s of the continuous public flight recording, exported as JPEG without cropping, resizing or overlays.",
+      "supersedes_public_sha256": "04179019f535791f5eb97fe46a5c7d85ef9e128c03b21bc83a929fb16a09290e"
     },
     {
       "file": "media/videos/r16-telemetry.jpg",
@@ -331,5 +344,6 @@
       "public_sha256": "f0090116159b59ebae5d725988fa44fdf3a60d24b667e66afe3a4809caeb1da6",
       "processing": "plot_measured.py; measurements and elapsed time from selected CSV fields"
     }
-  ]
+  ],
+  "media_revision_date": "2026-12-09"
 }

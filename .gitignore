@@ -91,7 +91,7 @@ codegen/
 *.asv
 *.mex*
 
-# Exclude raw video. Only the five reviewed, location-redacted excerpts are public.
+# Keep source recordings private; publish only the five explicitly listed video files.
 *.mp4
 *.mov
 *.avi
