@@ -4,8 +4,8 @@ LKM_FC_V1 탑재 기체의 수동 비행 및 Serial Studio 계측.
 
 | Flight Demo | Telemetry |
 | :---: | :---: |
-| [![비행 영상](../../media/videos/r16-flight.jpg)](../../media/videos/r16-flight.mp4) | [![Telemetry 영상](../../media/videos/r16-telemetry.jpg)](../../media/videos/r16-telemetry.mp4) |
-| [비행 영상](../../media/videos/r16-flight.mp4) | [Telemetry 영상](../../media/videos/r16-telemetry.mp4) |
+| [![비행 영상](../../media/videos/r16-flight.jpg)](https://youtu.be/7cHwnUnRalQ) | [![Telemetry 영상](../../media/videos/r16-telemetry.jpg)](https://youtu.be/UsxTFYnyTrU) |
+| [비행 영상](https://youtu.be/7cHwnUnRalQ) | [Telemetry 영상](https://youtu.be/UsxTFYnyTrU) |
 
 ## 비행 계측
 

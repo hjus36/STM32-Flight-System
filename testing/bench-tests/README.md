@@ -4,8 +4,8 @@ LKM_FC_V1의 자세·GPS·기압 계측 및 지상 통신 시험.
 
 | 시험 | 관찰한 내용 | 자료 |
 | --- | --- | --- |
-| 실내 구동과 자세 변화 | 손으로 기체를 기울이며 자세 표시와 모터 명령의 변화를 관찰했습니다. | [실내 시험](../../media/videos/r3-indoor.mp4) · [자세 시험](../../media/videos/r3-attitude.mp4) |
-| GPS·무선 관제 | 마스트에 장착한 GPS의 유효 위치와 방향이 QGroundControl에 전달됐습니다. | [GPS 수신 영상](../../media/videos/gps-reception.mp4) |
+| 실내 구동과 자세 변화 | 손으로 기체를 기울이며 자세 표시와 모터 명령의 변화를 관찰했습니다. | [실내 시험](https://youtu.be/7DmvCyAXs0Y) · [자세 시험](https://youtu.be/0a473qPc0a0) |
+| GPS·무선 관제 | 마스트에 장착한 GPS의 유효 위치와 방향이 QGroundControl에 전달됐습니다. | [GPS 수신 영상](https://youtu.be/2S8Oaq8rXt4) |
 | 기압 기반 상대 고도 | 수동 모드에서 상대 고도와 상승 속도를 기록하고 대시보드와 CSV의 같은 시점을 찾았습니다. | [계측 화면](r6-dashboard.png) · [실측 CSV](../sensor-data/r6-manual.csv) |
 
 | GPS 장착 | 비행 시험 |

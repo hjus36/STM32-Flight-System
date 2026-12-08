@@ -6,8 +6,8 @@
 
 | Flight Controller | Flight Demo |
 | :---: | :---: |
-| <a href="hardware/LKM_FC_V1/manufacturing/README.md"><img src="media/pcb/front.jpg" alt="LKM_FC_V1 PCB" width="400"></a> | <a href="media/videos/r16-flight.mp4"><img src="media/videos/r16-flight.jpg" alt="Flight Demo" width="400"></a> |
-| [PCB 제작](hardware/LKM_FC_V1/manufacturing/README.md) | [비행 영상](media/videos/r16-flight.mp4) |
+| <a href="hardware/LKM_FC_V1/manufacturing/README.md"><img src="media/pcb/front.jpg" alt="LKM_FC_V1 PCB" width="400"></a> | <a href="https://youtu.be/7cHwnUnRalQ"><img src="media/videos/r16-flight.jpg" alt="Flight Demo" width="400"></a> |
+| [PCB 제작](hardware/LKM_FC_V1/manufacturing/README.md) | [비행 영상](https://youtu.be/7cHwnUnRalQ) |
 
 ## 주요 기능
 
@@ -114,7 +114,7 @@ Roll·Pitch 외부 각도 루프와 내부 각속도 루프, tracking anti-windu
 | :---: | :---: |
 | <img src="media/aircraft/gps-installed.jpg" alt="GPS 장착 기체" width="400"> | <img src="testing/plots/measured/r6-altitude.png" alt="상대 고도 및 상승 속도" width="400"> |
 
-[자세 시험](media/videos/r3-attitude.mp4) · [GPS 수신 영상](media/videos/gps-reception.mp4) · [센서 시험](testing/bench-tests/README.md)
+[실내 비행](https://youtu.be/7DmvCyAXs0Y) · [자세 제어](https://youtu.be/0a473qPc0a0) · [GPS 수신](https://youtu.be/2S8Oaq8rXt4) · [센서 시험](testing/bench-tests/README.md)
 
 ### 비행 데이터
 
@@ -122,7 +122,7 @@ Roll·Pitch 외부 각도 루프와 내부 각속도 루프, tracking anti-windu
 
 ![수동 비행 데이터](testing/plots/measured/r16-attitude-commands.png)
 
-[비행 영상](media/videos/r16-flight.mp4) · [Telemetry 영상](media/videos/r16-telemetry.mp4) · [실측 CSV](testing/sensor-data/README.md) · [비행 시험](testing/flight-tests/README.md)
+[비행 영상](https://youtu.be/7cHwnUnRalQ) · [Telemetry 영상](https://youtu.be/UsxTFYnyTrU) · [실측 CSV](testing/sensor-data/README.md) · [비행 시험](testing/flight-tests/README.md)
 
 ## 개발 환경
 
